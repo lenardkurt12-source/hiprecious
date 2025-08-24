@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hi Precious</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #fff;
+      font-family: Arial, sans-serif;
+      flex-direction: column;
+      margin: 0;
+    }
+    #message {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: #FFC0CB; /* pink */
+      opacity: 1;
+      transition: opacity 2s ease;
+    }
+    #emoji {
+      font-size: 2.5rem;
+      margin-top: 10px;
+      opacity: 0;
+      display: inline-block;
+      position: relative;
+    }
+
+    /* Bounce animation */
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+      40% {transform: translateY(-15px);}
+      60% {transform: translateY(-8px);}
+    }
+
+    /* Fire glow effect */
+    @keyframes fire {
+      0% { text-shadow: 0 0 5px #ff6600, 0 0 10px #ff3300, 0 0 15px #ff0000; }
+      50% { text-shadow: 0 0 10px #ffaa00, 0 0 20px #ff6600, 0 0 30px #ff3300; }
+      100% { text-shadow: 0 0 5px #ff6600, 0 0 15px #ff0000, 0 0 25px #ff3300; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="message">Hi precious</div>
+  <div id="emoji">🥺🥺🥺</div>
+
+  <script>
+    setTimeout(() => {
+      document.getElementById("message").style.opacity = "0";
+    }, 2000);
+
+    setTimeout(() => {
+      const emoji = document.getElementById("emoji");
+      emoji.style.opacity = "1";
+      emoji.style.animation = "bounce 1s infinite, fire 1s infinite alternate";
+    }, 4000); 
+  </script>
+
+</body>
+</html>
